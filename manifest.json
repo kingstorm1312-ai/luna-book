@@ -1,0 +1,11 @@
+{
+  "name": "Luna Light Novel — Visual Book",
+  "short_name": "Luna Novel",
+  "description": "Tiểu thuyết tương tác 3D Pop-up — Luna Light Novel (3 Phần).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1322",
+  "theme_color": "#0c1322",
+  "lang": "vi"
+}
