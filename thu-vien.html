@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c1322">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>Luna Light Novel — Thư Viện Visual Book</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #e8f0f8;
+  --muted: #9bb0c7;
+  --accent: #3a6484;
+  --accent-deep: #26435b;
+  --frost: #a8c8df;
+  --gold: #d8be92;
+  --card: rgba(24, 34, 50, .82);
+  --card-border: rgba(168, 200, 223, .26);
+  --serif: 'Cambria', 'Times New Roman', Georgia, serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: var(--serif);
+  background:
+    radial-gradient(ellipse 65% 45% at 22% 14%, rgba(216, 190, 146, .13) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 78% 22%, rgba(168, 200, 223, .15) 0%, transparent 72%),
+    radial-gradient(ellipse at 50% 35%, #1e293b 0%, #111827 56%, #0c1322 100%);
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.hero {
+  text-align: center;
+  padding: 20px 12px 28px;
+  border-bottom: 1px solid rgba(168, 200, 223, .18);
+  margin-bottom: 24px;
+}
+.emblem {
+  font-size: 28px;
+  color: var(--frost);
+  text-shadow: 0 0 16px rgba(168, 200, 223, .55);
+}
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 8px;
+}
+h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: normal;
+  letter-spacing: .16em;
+  padding-left: .16em;
+}
+.subtitle {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+.part-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.part-tab {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: rgba(30, 42, 58, .75);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.part-tab:hover { border-color: rgba(168, 200, 223, .55); }
+.part-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--frost);
+  color: #f6fbff;
+}
+.part-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.part-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: normal;
+}
+.part-badge {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-right: 10px;
+}
+.part-summary {
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: 0 14px 28px rgba(4, 8, 18, .45);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 200, 223, .65);
+}
+.ch-num {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--frost);
+}
+.ch-title {
+  margin: 6px 0 8px;
+  font-size: 20px;
+  font-weight: normal;
+  color: #f4f8fc;
+}
+.ch-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd8e6;
+  font-style: italic;
+}
+.ch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(168, 200, 223, .14);
+  font-family: var(--sans);
+  font-size: 12px;
+}
+.ch-meta { color: var(--muted); }
+.ch-cta {
+  color: #f4f9fd;
+  background: var(--accent);
+  border: 1px solid var(--accent-deep);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  background: rgba(20, 30, 44, .58);
+  border: 1px dashed rgba(168, 200, 223, .28);
+  border-radius: 14px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+.foot-note {
+  margin-top: 32px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  opacity: .8;
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="emblem" aria-hidden="true">❄</div>
+    <div class="eyebrow">Interactive 3D Pop-up Series</div>
+    <h1 id="seriesTitle">LUNA LIGHT NOVEL</h1>
+    <p class="subtitle" id="seriesSubtitle">Visual Book · 3D Pop-up Interactive Edition</p>
+  </header>
+
+  <nav class="part-tabs" id="partTabs" role="tablist" aria-label="Chọn phần truyện"></nav>
+  <section id="partContent" aria-live="polite"></section>
+
+  <p class="foot-note">Mẹo trên điện thoại: Xoay ngang màn hình và bấm nút ⛶ Toàn màn hình để đọc trọn khung tranh.</p>
+</main>
+
+<script>
+/* Danh mục Series 3 Phần — Luna Light Novel (Anti-Spoiler)
+ * Khi xuất bản chương mới: thêm 1 object vào đúng part.chapters rồi chạy `node bundle.mjs --chapter chXX`.
+ * bundle.mjs sẽ tự động đồng bộ output/index.html (trang chủ 3 phần) cùng output/luna-chXX.html.
+ */
+window.LUNA_SERIES_CATALOG = {
+  title: 'LUNA LIGHT NOVEL',
+  subtitle: 'Visual Book · 3D Pop-up Interactive Edition',
+  parts: [
+    {
+      id: 'part-1',
+      badge: 'PHẦN 1',
+      title: 'The Ark',
+      summary: 'Buổi sáng mở mắt không ký ức trong căn cứ gỗ sau lớp tường thành kiên cố.',
+      chapters: [
+        {
+          id: 'ch01',
+          number: 'Chương 1',
+          title: 'Súp Hay Bánh Mì',
+          note: 'Một buổi sáng không ký ức sau cánh cửa gỗ của The Ark.',
+          scenes: 3,
+          href: 'luna-ch01.html',
+          status: 'published'
+        },
+        {
+          id: 'ch02',
+          number: 'Chương 2',
+          title: 'Vạch Số 0',
+          note: 'Lần đầu bước xuống xưởng Mona và ra ngoài nắng trưa của The Ark.',
+          scenes: 3,
+          href: 'luna-ch02.html',
+          status: 'preview'
+        }
+      ]
+    },
+    {
+      id: 'part-2',
+      badge: 'PHẦN 2',
+      title: 'Hành Trình Kế Tiếp',
+      summary: 'Đang chuẩn bị nội dung — sẽ mở khóa sau khi hoàn tất Phần 1.',
+      chapters: []
+    },
+    {
+      id: 'part-3',
+      badge: 'PHẦN 3',
+      title: 'Hồi Kết',
+      summary: 'Đang chuẩn bị nội dung — chương cuối của bộ truyện.',
+      chapters: []
+    }
+  ]
+};
+
+</script>
+<script>
+'use strict';
+const catalog = window.LUNA_SERIES_CATALOG || { title: 'LUNA LIGHT NOVEL', subtitle: '', parts: [] };
+document.getElementById('seriesTitle').textContent = catalog.title;
+document.getElementById('seriesSubtitle').textContent = catalog.subtitle;
+
+const tabsEl = document.getElementById('partTabs');
+const contentEl = document.getElementById('partContent');
+let activePartId = (catalog.parts[0] && catalog.parts[0].id) || '';
+
+function render() {
+  tabsEl.replaceChildren(...catalog.parts.map(part => {
+    const btn = document.createElement('button');
+    btn.className = 'part-tab';
+    btn.type = 'button';
+    btn.role = 'tab';
+    btn.setAttribute('aria-selected', String(part.id === activePartId));
+    const count = part.chapters.filter(c => c.status === 'published').length;
+    const previews = part.chapters.filter(c => c.status === 'preview').length;
+    btn.textContent = `${part.badge} · ${part.title} (${count}${previews ? ` + ${previews} xem thử` : ''})`;
+    btn.addEventListener('click', () => {
+      activePartId = part.id;
+      render();
+    });
+    return btn;
+  }));
+
+  const part = catalog.parts.find(p => p.id === activePartId) || catalog.parts[0];
+  if (!part) return;
+
+  const available = part.chapters.filter(c => c.status === 'published' || c.status === 'preview');
+  const headerHtml = `
+    <div class="part-header">
+      <div>
+        <h2 class="part-title"><span class="part-badge">${part.badge}</span>${part.title}</h2>
+        <p class="part-summary">${part.summary}</p>
+      </div>
+    </div>
+  `;
+
+  if (available.length === 0) {
+    contentEl.innerHTML = `${headerHtml}<div class="empty-state">Chưa có chương nào phát hành trong ${part.badge.toLowerCase()}. Hãy quay lại sau nhé.</div>`;
+    return;
+  }
+
+  const cards = available.map(ch => `
+    <a class="chapter-card" href="${ch.href}">
+      <div>
+        <div class="ch-num">${ch.number}</div>
+        <h3 class="ch-title">${ch.title}</h3>
+        <p class="ch-note">“${ch.note}”</p>
+      </div>
+      <div class="ch-footer">
+        <span class="ch-meta">${ch.scenes} cảnh tương tác</span>
+        <span class="ch-cta">${ch.status === 'preview' ? 'Xem thử · Chưa duyệt →' : 'Đọc ngay →'}</span>
+      </div>
+    </a>
+  `).join('');
+
+  contentEl.innerHTML = `${headerHtml}<div class="chapter-grid">${cards}</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
